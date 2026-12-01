@@ -1,0 +1,547 @@
+/*
+ * Styles for the 3D services pages (/services/*).
+ * Every rule is scoped under .ed3d so nothing leaks into the rest of the site;
+ * the Lenis rules only apply while a services page is mounted (html.ed3d-active).
+ */
+
+.ed3d {
+  --bg: #0a0a0a;
+  --fg: #f2f2f0;
+  --muted: rgba(242, 242, 240, 0.56);
+  --dim: rgba(242, 242, 240, 0.2);
+  --line: rgba(242, 242, 240, 0.16);
+  --accent: #ff4b2b;
+  --gutter: clamp(16px, 3.7vw, 74px);
+  --font: 'Host Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.18, 1);
+  color-scheme: dark;
+}
+
+.ed3d *,
+.ed3d *::before,
+.ed3d *::after {
+  box-sizing: border-box;
+}
+
+html.ed3d-active.lenis,
+html.ed3d-active.lenis body {
+  height: auto;
+}
+
+html.ed3d-active.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.ed3d-active.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.ed3d {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  transition: background-color 0.9s var(--ease-io), color 0.9s var(--ease-io);
+}
+
+.ed3d ::selection {
+  background: var(--accent);
+  color: #0a0a0a;
+}
+
+.ed3d a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ed3d button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ed3d :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.ed3d .label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ed3d .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ed3d .logo__dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  transition: background-color 0.6s;
+}
+
+.ed3d a.logo:hover .logo__dot {
+  background: var(--accent);
+}
+
+.ed3d .webgl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  display: block;
+  z-index: 0;
+  will-change: transform;
+}
+
+.ed3d .webgl-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--bg);
+  opacity: 0;
+  transition: background-color 0.9s var(--ease-io);
+}
+
+.ed3d .hero {
+  position: relative;
+  z-index: 2;
+  height: 100svh;
+  min-height: 520px;
+}
+
+.ed3d .hero__copy {
+  position: absolute;
+  left: 50%;
+  bottom: 11.5%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ed3d .hero__eyebrow {
+  margin: 0 0 1.4em;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ed3d .hero__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(54px, 5.9vw, 128px);
+  line-height: 0.86;
+  letter-spacing: 0.002em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.ed3d .hero__line {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.12em 0;
+  margin: -0.04em -0.12em 0;
+  white-space: nowrap;
+}
+
+.ed3d .hero__line::after {
+  content: '';
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: 0.02em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line) 30%, var(--line) 70%, transparent);
+}
+
+.ed3d .hero__ghost {
+  position: absolute;
+  inset: 0.04em 0.12em 0;
+  color: var(--fg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ed3d .hero__word {
+  display: inline-block;
+}
+
+.ed3d .hero__ch {
+  display: inline-block;
+  will-change: transform;
+}
+
+.ed3d .hero__scribble {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -0.2em;
+  width: 158%;
+  max-width: 820px;
+  transform: translateX(-58%);
+  overflow: visible;
+  color: var(--accent);
+  pointer-events: none;
+  transition: color 0.8s;
+}
+
+.ed3d .scroll-btn {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 5.4vh, 64px);
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.4s, border-color 0.4s, transform 0.6s var(--ease-out);
+}
+
+.ed3d .scroll-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.ed3d .scroll-btn:hover {
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(3px);
+}
+
+.ed3d .pager {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(10px, 1.6vh, 18px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed3d .pager__head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ed3d .pager button {
+  position: relative;
+  padding: 10px 0;
+  font-size: 0;
+  color: var(--muted);
+}
+
+.ed3d .pager button::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.5;
+  transition: width 0.6s var(--ease-out), background-color 0.4s, opacity 0.4s;
+}
+
+.ed3d .pager button:hover::before {
+  opacity: 1;
+}
+
+.ed3d .pager button[aria-current='true']::before {
+  width: 30px;
+  opacity: 1;
+  background: var(--accent);
+}
+
+.ed3d .statement {
+  position: relative;
+  z-index: 2;
+  padding: 24vh var(--gutter) 16vh;
+}
+
+.ed3d .statement__text {
+  margin: 0;
+  max-width: 16ch;
+  font-weight: 300;
+  font-size: clamp(38px, 6vw, 118px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.ed3d .statement__text .w {
+  color: var(--dim);
+}
+
+.ed3d .statement__meta {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 4vw;
+  margin-top: 16vh;
+  align-items: start;
+}
+
+.ed3d .statement__summary {
+  margin: 0;
+  max-width: 30ch;
+  font-weight: 300;
+  font-size: clamp(19px, 1.9vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--muted);
+}
+
+.ed3d .services {
+  position: relative;
+  z-index: 2;
+  padding: 8vh var(--gutter) 14vh;
+}
+
+.ed3d .services__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4vh;
+}
+
+.ed3d .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 22px;
+  border-radius: 40px;
+  border: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+}
+
+.ed3d .pill__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  color: #0a0a0a;
+  transition: transform 0.6s var(--ease-out), background-color 0.6s;
+}
+
+.ed3d .pill__icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.ed3d .pill:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.ed3d .pill:hover .pill__icon {
+  transform: rotate(45deg);
+}
+
+.ed3d .services__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ed3d .services__list li {
+  display: grid;
+  grid-template-columns: 5ch 1fr auto;
+  align-items: center;
+  gap: 2vw;
+  padding: clamp(18px, 2.4vw, 40px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.ed3d .services__num {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.ed3d .services__name {
+  font-weight: 300;
+  font-size: clamp(28px, 3.8vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: transform 0.7s var(--ease-out), color 0.5s;
+}
+
+.ed3d .services__list li:hover .services__name {
+  transform: translateX(14px);
+  color: var(--accent);
+}
+
+.ed3d .services__arrow {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  opacity: 0.5;
+  transition: transform 0.7s var(--ease-out), opacity 0.4s;
+}
+
+.ed3d .services__list li:hover .services__arrow {
+  transform: rotate(45deg);
+  opacity: 1;
+}
+
+.ed3d .next {
+  position: relative;
+  z-index: 2;
+  padding: 10vh var(--gutter) 14vh;
+  text-align: center;
+}
+
+.ed3d .next .label {
+  margin-bottom: 3vh;
+}
+
+.ed3d .next__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+  font-family: var(--display);
+  font-size: clamp(64px, 12vw, 240px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  transition: color 0.5s;
+}
+
+.ed3d .next__title svg {
+  width: 0.5em;
+  height: 0.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.ed3d .next__title:hover {
+  color: var(--accent);
+}
+
+.ed3d .next__title:hover svg {
+  transform: translateX(0.12em);
+}
+
+.ed3d .footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 36px var(--gutter);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ed3d .footer .logo {
+  color: var(--fg);
+}
+
+.ed3d .footer__links {
+  display: flex;
+  gap: 28px;
+}
+
+.ed3d .footer__links a:hover {
+  color: var(--fg);
+}
+
+@media (max-width: 767px) {
+  .ed3d .logo {
+    font-size: 13px;
+  }
+
+  .ed3d .hero__copy {
+    bottom: 15%;
+  }
+
+  .ed3d .hero__title {
+    font-size: clamp(52px, 15vw, 88px);
+  }
+
+  .ed3d .hero__scribble {
+    width: 150%;
+  }
+
+  .ed3d .statement__meta {
+    grid-template-columns: 1fr;
+    gap: 3vh;
+  }
+
+  .ed3d .services__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .ed3d .services__list li {
+    grid-template-columns: 4ch 1fr auto;
+  }
+
+  .ed3d .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed3d *,
+  .ed3d *::before,
+  .ed3d *::after {
+    transition-duration: 0.01s !important;
+    animation-duration: 0.01s !important;
+  }
+
+}
