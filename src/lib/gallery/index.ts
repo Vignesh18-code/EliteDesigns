@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { withBasePath } from '@/lib/base-path';
 import {
   LINK_BASE,
   REMOTE_UPLOADS,
@@ -28,7 +29,7 @@ export interface GalleryApp {
   destroy(): void;
 }
 
-const MEDIA_DIR = '/gallery/media/';
+const MEDIA_DIR = withBasePath('/gallery/media/');
 const ARROW =
   '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.338 4.54405L1.88204 16L0 14.118L11.4546 2.66201H1.35896V0H16V14.641H13.338V4.54405Z" fill="white"/></svg>';
 

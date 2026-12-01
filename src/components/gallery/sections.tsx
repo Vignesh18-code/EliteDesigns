@@ -7,6 +7,8 @@
  * once <GalleryRoot> mounts. Class names are styled in src/lib/gallery/styles.css.
  */
 
+import { withBasePath } from "@/lib/base-path";
+
 /** Four cards that slide in from the right as the section scrolls into view. */
 export function SelectionSection() {
   return (
@@ -29,7 +31,7 @@ export function StatementSection({ contactHref = "#contact" }: { contactHref?: s
           Rooted in top-level football, fluent in branding, PR, content, campaigns. Gallery Play positions athletes, clubs,
           brands where they belong: at the heart of culture.
         </h2>
-        <a className="btn btn--white fade-up" href={contactHref}>
+        <a className="btn btn--white fade-up" href={withBasePath(contactHref)}>
           Start the conversation
         </a>
       </div>

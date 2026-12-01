@@ -5,6 +5,8 @@
  * files into that folder makes the pages fully self-hosted.
  */
 
+import { withBasePath } from "@/lib/base-path";
+
 export interface SelectionCard {
   title: string;
   /** May contain <br> for the line break. */
@@ -43,10 +45,10 @@ export const LINK_BASE = 'https://gallery-play.be';
 // Cards shown under the hero. Colours and layout follow the reference card design;
 // titles, text, links and photos are yours to change. `mark` is an optional logo file for the top-left corner.
 export const selection: SelectionCard[] = [
-  { title: 'By The Sea', desc: 'Coastal, Marina &amp; <br>Seafront properties', color: '#222a4c', src: '/gallery/realevate/bythesea-card-cover.avif', href: 'https://realevate.agency/bythesea', mark: '/gallery/realevate/realevate-symbol-white.svg' },
-  { title: 'Evergreen', desc: 'Gulf Resorts, parks &amp; <br>Forest Oasis', color: '#36614d', src: '/gallery/realevate/evergreen-card-cover.avif', href: 'https://realevate.agency/evergreen', mark: '/gallery/realevate/realevate-symbol-white.svg' },
-  { title: 'Urban Living', desc: 'City center &amp; Old city <br>vibes and lifestyle', color: '#2d1c2d', src: '/gallery/realevate/urban-living-card-cover.avif', href: 'https://realevate.agency/urbanliving', mark: '/gallery/realevate/realevate-symbol-white.svg' },
-  { title: 'Rare Gems', desc: 'One of a kind &amp; Unique <br>concept Properties', color: '#1c181d', src: '/gallery/realevate/rare-gems-card-cover.avif', href: 'https://realevate.agency/raregems', mark: '/gallery/realevate/realevate-symbol-white.svg' },
+  { title: 'By The Sea', desc: 'Coastal, Marina &amp; <br>Seafront properties', color: '#222a4c', src: withBasePath('/gallery/realevate/bythesea-card-cover.avif'), href: 'https://realevate.agency/bythesea', mark: withBasePath('/gallery/realevate/realevate-symbol-white.svg') },
+  { title: 'Evergreen', desc: 'Gulf Resorts, parks &amp; <br>Forest Oasis', color: '#36614d', src: withBasePath('/gallery/realevate/evergreen-card-cover.avif'), href: 'https://realevate.agency/evergreen', mark: withBasePath('/gallery/realevate/realevate-symbol-white.svg') },
+  { title: 'Urban Living', desc: 'City center &amp; Old city <br>vibes and lifestyle', color: '#2d1c2d', src: withBasePath('/gallery/realevate/urban-living-card-cover.avif'), href: 'https://realevate.agency/urbanliving', mark: withBasePath('/gallery/realevate/realevate-symbol-white.svg') },
+  { title: 'Rare Gems', desc: 'One of a kind &amp; Unique <br>concept Properties', color: '#1c181d', src: withBasePath('/gallery/realevate/rare-gems-card-cover.avif'), href: 'https://realevate.agency/raregems', mark: withBasePath('/gallery/realevate/realevate-symbol-white.svg') },
 ];
 
 export const projects: Project[] = [

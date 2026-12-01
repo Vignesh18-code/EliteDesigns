@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBasePath } from "@/lib/base-path";
 
 const CLIENT_LOGO_DIR = "/Client Logos";
 
@@ -25,7 +26,7 @@ const logos = [
 ];
 
 function logoSrc(file: string) {
-  return `${CLIENT_LOGO_DIR}/${file}`;
+  return withBasePath(`${CLIENT_LOGO_DIR}/${file}`);
 }
 
 export default function ClientLogos() {

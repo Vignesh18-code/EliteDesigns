@@ -1,40 +1,4 @@
-/* Same family names, files and weights as the reference build so every
-   glyph metric matches. */
-@font-face {
-  font-family: Nohemi;
-  src: url("/fonts/Nohemi-ExtraLight.woff2") format("woff2");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: Nohemi;
-  src: url("/fonts/Nohemi-Light.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: Nohemi;
-  src: url("/fonts/Nohemi-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: Thunder-LC;
-  src: url("/fonts/Thunder-SemiBoldLC.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: Thunder-LC;
-  src: url("/fonts/Thunder-ExtraBoldLC.woff2") format("woff2");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
+/* Font-face declarations live in approach.tsx so URLs respect NEXT_PUBLIC_BASE_PATH. */
 
 /* Section root: mirrors the reference's body-level defaults so nothing from
    Tailwind's preflight (line-height 1.5, Inter) leaks into this section. */

@@ -12,6 +12,7 @@ import { motion, useInView, type Transition, type Variants } from "motion/react"
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { withBasePath } from "@/lib/base-path";
 import s from "./approach.module.css";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
@@ -121,7 +122,7 @@ function ArrowLink({
   className: string;
 }) {
   const mobile = useIsMobile(1000);
-  const icon = variant === "black" ? "/icons/arrow-black.svg" : "/icons/arrow-gray.svg";
+  const icon = withBasePath(variant === "black" ? "/icons/arrow-black.svg" : "/icons/arrow-gray.svg");
   const textClass = underlineOffset ? `${s.text} ${s.textBottom}` : s.text;
   const iconTransition: Transition = { duration: 0.25, ease: "easeInOut" };
 
@@ -380,6 +381,43 @@ export default function Approach() {
 
   return (
     <div id="approach" className={s.section}>
+      <style>{`
+        @font-face {
+          font-family: Nohemi;
+          src: url("${withBasePath("/fonts/Nohemi-ExtraLight.woff2")}") format("woff2");
+          font-weight: 200;
+          font-style: normal;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: Nohemi;
+          src: url("${withBasePath("/fonts/Nohemi-Light.woff2")}") format("woff2");
+          font-weight: 300;
+          font-style: normal;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: Nohemi;
+          src: url("${withBasePath("/fonts/Nohemi-Regular.woff2")}") format("woff2");
+          font-weight: 400;
+          font-style: normal;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: Thunder-LC;
+          src: url("${withBasePath("/fonts/Thunder-SemiBoldLC.woff2")}") format("woff2");
+          font-weight: 600;
+          font-style: normal;
+          font-display: swap;
+        }
+        @font-face {
+          font-family: Thunder-LC;
+          src: url("${withBasePath("/fonts/Thunder-ExtraBoldLC.woff2")}") format("woff2");
+          font-weight: 800;
+          font-style: normal;
+          font-display: swap;
+        }
+      `}</style>
       <div ref={containerRef} className={s.container}>
         <div className={s.content}>
           <div className={s.head} ref={headRef}>

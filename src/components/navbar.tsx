@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/base-path";
 import { CONCEPTS, servicePath } from "@/lib/services-3d/config";
 
 // The three 3D service pages: Photo Shoots, Video & Design, Digital Tech.
@@ -91,7 +92,7 @@ export default function Navbar() {
           className="block"
         >
           <Image
-            src="/logo-elite-designs-white.png"
+            src={withBasePath("/logo-elite-designs-white.png")}
             alt="Elite Designs"
             width={200}
             height={79}

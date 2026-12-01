@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
+import { withBasePath } from "@/lib/base-path";
 
 const sharp = [0.85, 0, 0.15, 1] as const;
 
@@ -99,7 +100,7 @@ function Clock() {
   );
 }
 
-const popImages = Array.from({ length: 9 }, (_, index) => `/footer-explosion/ProjectImage${index + 1}.webp`);
+const popImages = Array.from({ length: 9 }, (_, index) => withBasePath(`/footer-explosion/ProjectImage${index + 1}.webp`));
 
 function FooterPop() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -311,28 +312,28 @@ export default function Closing() {
       <style>{`
         @font-face {
           font-family: "Thunder LC";
-          src: url("/fonts/Thunder-SemiBoldLC.woff2") format("woff2");
+          src: url("${withBasePath("/fonts/Thunder-SemiBoldLC.woff2")}") format("woff2");
           font-weight: 600;
           font-style: normal;
           font-display: swap;
         }
         @font-face {
           font-family: "Thunder LC";
-          src: url("/fonts/Thunder-BlackLC.woff2") format("woff2");
+          src: url("${withBasePath("/fonts/Thunder-BlackLC.woff2")}") format("woff2");
           font-weight: 900;
           font-style: normal;
           font-display: swap;
         }
         @font-face {
           font-family: Nohemi;
-          src: url("/fonts/Nohemi-Light.woff2") format("woff2");
+          src: url("${withBasePath("/fonts/Nohemi-Light.woff2")}") format("woff2");
           font-weight: 300;
           font-style: normal;
           font-display: swap;
         }
         @font-face {
           font-family: Nohemi;
-          src: url("/fonts/Nohemi-Regular.woff2") format("woff2");
+          src: url("${withBasePath("/fonts/Nohemi-Regular.woff2")}") format("woff2");
           font-weight: 400;
           font-style: normal;
           font-display: swap;
@@ -462,7 +463,7 @@ export default function Closing() {
         >
           <div ref={titleRef} className="relative inline-block will-change-transform">
             <motion.img
-              src="/icons/plus-light.svg"
+              src={withBasePath("/icons/plus-light.svg")}
               alt=""
               className="plus-mark plus-mark-left"
               initial={reduced ? false : { opacity: 0, x: -20, rotate: -45 }}
@@ -470,7 +471,7 @@ export default function Closing() {
               transition={{ duration: 0.6, ease: [...sharp], delay: 0.1 }}
             />
             <motion.img
-              src="/icons/plus-light.svg"
+              src={withBasePath("/icons/plus-light.svg")}
               alt=""
               className="plus-mark plus-mark-right"
               initial={reduced ? false : { opacity: 0, x: 20, rotate: -45 }}
@@ -529,7 +530,7 @@ export default function Closing() {
               >
                 <div className="relative flex flex-col gap-[42px] text-[clamp(0.875rem,0.857rem+0.09vw,1rem)] min-[600px]:flex-row min-[600px]:items-start min-[600px]:justify-between min-[600px]:gap-[14px]">
                   <img
-                    src="/logo-elite-designs-white.png"
+                    src={withBasePath("/logo-elite-designs-white.png")}
                     alt=""
                     className="pointer-events-none absolute top-1/2 left-1/2 hidden h-[clamp(7.25rem,0.964rem+31.43vw,12.75rem)] w-[clamp(7.25rem,0.964rem+31.43vw,12.75rem)] -translate-x-1/2 -translate-y-1/2 opacity-[0.11] max-[599px]:block"
                   />

@@ -12,6 +12,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ConceptId } from '../config';
+import { withBasePath } from '@/lib/base-path';
 
 export const FIGURES = [
   'shoot_photographer',
@@ -81,7 +82,7 @@ export interface ImageAsset {
 }
 
 /** Where the site serves the 3D assets (public/services-3d). */
-const base = '/services-3d/';
+const base = withBasePath('/services-3d/');
 
 /** Flattens a glTF scene into one smooth, de-quantized, float geometry. */
 const toGeometry = (root: Object3D) => {

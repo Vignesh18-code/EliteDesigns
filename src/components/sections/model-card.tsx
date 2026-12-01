@@ -6,6 +6,7 @@ import { useGLTF } from "@react-three/drei/core/Gltf.js";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { MathUtils, type Group } from "three";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/base-path";
 
 const MODEL_SIDE_VIEW_ROTATION_Y = Math.PI / 4;
 const PARALLAX_ROTATION_Y = 0.32;
@@ -19,7 +20,7 @@ function Model({
 }: {
   pointerRef: RefObject<{ x: number; y: number }>;
 }) {
-  const { scene } = useGLTF("/model.glb");
+  const { scene } = useGLTF(withBasePath("/model.glb"));
   const ref = useRef<Group>(null);
 
   useFrame(() => {

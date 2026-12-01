@@ -1,4 +1,5 @@
 import TeamTooltipCorner from "@/components/team-tooltip-corner";
+import { withBasePath } from "@/lib/base-path";
 
 export default function Hero() {
   return (
@@ -13,7 +14,7 @@ export default function Hero() {
         loop
         playsInline
       >
-        <source src="/new.mp4" type="video/mp4" />
+        <source src={withBasePath("/new.mp4")} type="video/mp4" />
       </video>
       <div className="absolute inset-0 bg-black/50" />
       <div className="hero-top-glow" aria-hidden="true" />

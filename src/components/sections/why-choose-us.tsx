@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Fraunces } from "next/font/google";
 import { useReducedMotion } from "motion/react";
+import { withBasePath } from "@/lib/base-path";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -416,7 +417,7 @@ export default function WhyChooseUs() {
           />
           {copyFrom !== copyTo && (
             <img
-              src="/Brand.png"
+              src={withBasePath("/Brand.png")}
               alt=""
               className="absolute inset-0 h-full w-full object-contain mix-blend-screen"
               style={{
@@ -426,7 +427,7 @@ export default function WhyChooseUs() {
             />
           )}
           <img
-            src="/Brand.png"
+            src={withBasePath("/Brand.png")}
             alt="Brand"
             className="h-[min(460px,58vh)] w-full object-contain mix-blend-screen"
             style={{

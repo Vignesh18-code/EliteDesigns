@@ -5,15 +5,16 @@ import { createPortal } from "react-dom";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 import { cn } from "@/lib/utils";
+import { withBasePath } from "@/lib/base-path";
 
 const workItems = [
-  { video: "/work/vastra-menswear.mp4" },
-  { video: "/work/reel-1.mp4" },
-  { video: "/work/reel-2.mp4" },
-  { video: "/work/reel-3.mp4" },
-  { video: "/work/reel-4.mp4" },
-  { video: "/work/reel-5.mp4" },
-  { video: "/work/reel-6.mp4" },
+  { video: withBasePath("/work/vastra-menswear.mp4") },
+  { video: withBasePath("/work/reel-1.mp4") },
+  { video: withBasePath("/work/reel-2.mp4") },
+  { video: withBasePath("/work/reel-3.mp4") },
+  { video: withBasePath("/work/reel-4.mp4") },
+  { video: withBasePath("/work/reel-5.mp4") },
+  { video: withBasePath("/work/reel-6.mp4") },
 ];
 
 // Same camera and curve as the UX India photo rail:

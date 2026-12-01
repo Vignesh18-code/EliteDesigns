@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element --
    The portrait is drawn by a WebGL shader from this same <img>, so it must stay a plain element. */
 import type { Metadata } from "next";
+import Link from "next/link";
 import AboutRoot from "@/components/about/about-root";
 import { hero, workCards } from "@/lib/about/data";
 
@@ -111,9 +112,9 @@ export default function AboutPage() {
                     data-slug={slug(card.name)}
                     style={{ "--i": i } as React.CSSProperties}
                   >
-                    <a className="wk-link" href={card.href ?? "/works"}>
+                    <Link className="wk-link" href={card.href ?? "/works"}>
                       {inner}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}

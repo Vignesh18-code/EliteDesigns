@@ -2,6 +2,7 @@
  * Content for the About page. Edit text, photos and videos here.
  * Files live in /public (portrait and posters in /public/about, videos in /public/work).
  */
+import { withBasePath } from "@/lib/base-path";
 
 export const hero = {
   label: "About",
@@ -11,12 +12,12 @@ export const hero = {
   /** The three facts under the line: left, middle, right. */
   facts: ["Creative studio", "Photo / Video & Design / Digital Tech", "Working worldwide"],
   portrait: {
-    src: "/about/portrait.webp",
+    src: withBasePath("/about/portrait.webp"),
     /**
      * Greyscale depth map for the cursor parallax: white = near the camera, black = far.
      * Replace it together with the photo (any depth-map tool works; same framing as the photo).
      */
-    depth: "/about/portrait-depth.png",
+    depth: withBasePath("/about/portrait-depth.png"),
     /** Point that stays still while the rest moves (between the eyes), in 0–1 image coordinates. */
     anchor: [0.449, 0.393] as [number, number],
     alt: "",
@@ -42,8 +43,8 @@ export const workCards: WorkCard[] = [
     status: "Live",
     kind: "Menswear",
     services: ["Video", "Editing", "Motion"],
-    poster: "/about/vastra-menswear.jpg",
-    video: "/work/vastra-menswear.mp4",
+    poster: withBasePath("/about/vastra-menswear.jpg"),
+    video: withBasePath("/work/vastra-menswear.mp4"),
     focus: "50% 45%",
   },
   {
@@ -51,8 +52,8 @@ export const workCards: WorkCard[] = [
     status: "Live",
     kind: "Jewellery",
     services: ["Photo", "Video", "Design"],
-    poster: "/about/reel-4.jpg",
-    video: "/work/reel-4.mp4",
+    poster: withBasePath("/about/reel-4.jpg"),
+    video: withBasePath("/work/reel-4.mp4"),
     focus: "50% 40%",
   },
   {
@@ -60,8 +61,8 @@ export const workCards: WorkCard[] = [
     status: "Live",
     kind: "Podcast",
     services: ["Video", "Editing", "Design"],
-    poster: "/about/reel-2.jpg",
-    video: "/work/reel-2.mp4",
+    poster: withBasePath("/about/reel-2.jpg"),
+    video: withBasePath("/work/reel-2.mp4"),
     focus: "50% 50%",
   },
   {
@@ -69,8 +70,8 @@ export const workCards: WorkCard[] = [
     status: "Live",
     kind: "Mobility",
     services: ["Video", "Motion", "Social"],
-    poster: "/about/reel-5.jpg",
-    video: "/work/reel-5.mp4",
+    poster: withBasePath("/about/reel-5.jpg"),
+    video: withBasePath("/work/reel-5.mp4"),
     focus: "50% 55%",
   },
   {
@@ -78,8 +79,8 @@ export const workCards: WorkCard[] = [
     status: "Live",
     kind: "Jewellery",
     services: ["Video", "Editing", "Social"],
-    poster: "/about/reel-1.jpg",
-    video: "/work/reel-1.mp4",
+    poster: withBasePath("/about/reel-1.jpg"),
+    video: withBasePath("/work/reel-1.mp4"),
     focus: "50% 40%",
   },
 ];
